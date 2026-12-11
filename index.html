@@ -51,7 +51,7 @@ nav button{flex:1;border:0;background:none;font:inherit;font-size:12.5px;font-we
 <div id="app"><div class="empty"><span>⏳</span>جاري التحميل...</div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-const SB_URL="https://pwjswiiputbdsyrortd.supabase.co",SB_KEY="sb_publishable_Q4OpjLHMUEbEJ6KVAebD4w_nlHqKQkG";
+const SB_URL="https://pwjswiiputbdsyroirtd.supabase.co",SB_KEY="sb_publishable_Q4OpjLHMUEbEJ6KVAebD4w_nlHqKQkG";
 const sb=supabase.createClient(SB_URL,SB_KEY);
 if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 const CATS=[["تنظيف شقق","🧹"],["تنظيف بعد التشطيب","🏗️"],["تنظيف كنب وسجاد","🛋️"],["تنظيف مطابخ وحمامات","🚿"],["تنظيف خزانات","💧"],["مكافحة حشرات","🪲"],["سباكة","🔧"],["كهرباء","💡"],["تكييف","❄️"],["نجارة","🪚"],["نقاشة ودهانات","🎨"],["نقل أثاث","🚚"]];
@@ -59,11 +59,11 @@ const CLEAN=CATS.slice(0,6).map(c=>c[0]);
 const AREAS=["مدينة نصر - القاهرة","المعادي - القاهرة","التجمع الخامس - القاهرة","الدقي - الجيزة","فيصل - الجيزة","6 أكتوبر - الجيزة","سموحة - الإسكندرية","المنصورة - الدقهلية"];
 const GOVS=["القاهرة","الجيزة","الإسكندرية","الدقهلية","الشرقية","القليوبية","الغربية","أسيوط"];
 const COMM=0.10;
-let S={scr:"land",role:"c",tab:"up",pend:"",me:null,reqs:[],cv:"home",wv:"orders",cat:null,file:null,toast:"",ld:0};
+let S={srv:"جاري الفحص...",scr:"land",role:"c",tab:"up",pend:"",me:null,reqs:[],cv:"home",wv:"orders",cat:null,file:null,toast:"",ld:0};
 const $=s=>document.querySelector(s);
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ar=n=>Number(n).toLocaleString("en-US");
-const AE=m=>{m=String(m||"");return /Invalid login/i.test(m)?"الإيميل أو كلمة السر مش صح":/not confirmed/i.test(m)?"فعّل الإيميل الأول من الرسالة اللي وصلتك":/already registered/i.test(m)?"الإيميل ده مسجل قبل كده":/rate limit/i.test(m)?"محاولات كتير، استنى شوية وجرّب تاني":/fetch|network/i.test(m)?"مشكلة في الاتصال بالإنترنت":m};
+const AE=m=>{m=String(m||"");return /Invalid login/i.test(m)?"الإيميل أو كلمة السر مش صح":/not confirmed/i.test(m)?"فعّل الإيميل الأول من الرسالة اللي وصلتك":/already registered/i.test(m)?"الإيميل ده مسجل قبل كده":/rate limit/i.test(m)?"محاولات كتير، استنى شوية وجرّب تاني":/fetch|network/i.test(m)?"مشكلة في الاتصال بالسيرفر ("+m+")":m};
 function toast(t){S.toast=t;draw();setTimeout(()=>{if(S.toast===t){S.toast="";draw()}},2600)}
 function go(k,v){S[k]=v;draw();scrollTo(0,0)}
 const stTag=r=>({open:'<span class="tag w">في انتظار عروض</span>',offered:'<span class="tag w">فيه سعر مقترح</span>',accepted:'<span class="tag">جاري التنفيذ</span>',done:'<span class="tag g">تم الإنجاز</span>'}[r.status]);
@@ -83,7 +83,7 @@ setInterval(async()=>{if(S.scr!="main"||!S.me||/INPUT|TEXTAREA|SELECT/.test(docu
 const land=()=>`<div class="hero"><h1>خدمتك 🏡<br>تنظيف بيوت وخدمات منزلية</h1><p>فنيين وعمال لحد باب بيتك، وإنت اللي تحدد السعر</p></div><div class="pad"><h2>إنت مين؟</h2>
 <button class="role" onclick="S.role='c';S.tab='up';go('scr','auth')"><i>🏠</i><div><b>عايز أطلب خدمة</b><small>تنظيف شقق، كنب وسجاد، سباكة، كهرباء وغيرهم</small></div></button>
 <button class="role w" onclick="S.role='w';S.tab='up';go('scr','auth')"><i>🧰</i><div><b>عايز أشتغل معاكم</b><small>سجّل بياناتك واستقبل طلبات في منطقتك</small></div></button>
-<div class="card" style="background:var(--pri2);border:0"><b>📲 ثبّت التطبيق على موبايلك</b><p class="mute">أندرويد: Chrome ← ⋮ ← «تثبيت التطبيق». آيفون: Safari ← مشاركة ← «إضافة إلى الشاشة الرئيسية».</p></div></div>`;
+<div class="card" style="background:var(--pri2);border:0"><b>📲 ثبّت التطبيق على موبايلك</b><p class="mute">أندرويد: Chrome ← ⋮ ← «تثبيت التطبيق». آيفون: Safari ← مشاركة ← «إضافة إلى الشاشة الرئيسية».</p></div><p class="mute" style="text-align:center">حالة السيرفر: ${esc(S.srv)}</p></div>`;
 function auth(){const up=S.tab=="up";return `<div class="top"><button onclick="go('scr','land')" aria-label="رجوع">→</button><h2 style="margin:0">${S.role=="c"?"حساب عميل":"حساب عامل"}</h2></div><div class="pad">
 <div class="chips"><button class="chip ${up?"on":""}" onclick="go('tab','up')">حساب جديد</button><button class="chip ${up?"":"on"}" onclick="go('tab','in')">تسجيل دخول</button></div>
 ${up?`<label>الاسم</label><input id="nm" autocomplete="name">`:""}
@@ -161,6 +161,7 @@ if(S.cv!="form")nav=`<nav><button class="${S.cv=="home"?"on":""}" onclick="go('c
 else if(!S.me.wk)h+=wReg();
 else{h+=S.wv=="wallet"?wWallet():wOrders();nav=`<nav><button class="${S.wv=="orders"?"on":""}" onclick="go('wv','orders')"><span>🛠️</span>الطلبات</button><button class="${S.wv=="wallet"?"on":""}" onclick="go('wv','wallet')"><span>💰</span>المحفظة</button></nav>`}
 $("#app").innerHTML=h+nav+(S.toast?`<div class="toast">${esc(S.toast)}</div>`:"")}
+fetch(SB_URL+"/auth/v1/settings",{headers:{apikey:SB_KEY}}).then(r=>{S.srv=r.ok?"✅ متصل":"❌ رد السيرفر "+r.status;draw()}).catch(e=>{S.srv="❌ "+e.message;draw()});
 draw();
 </script>
 </body>
