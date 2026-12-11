@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>خدمتك – تنظيف بيوت وخدمات منزلية</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e7c66">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="خدمتك">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#10231f;--mute:#5d716b;--line:#dbe5e1;--pri:#0e7c66;--pri2:#e3f4ef;--acc:#f5b301;--bad:#c0392b;--on:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1715;--card:#16231f;--ink:#e8f1ee;--mute:#93aaa3;--line:#27403a;--pri:#2bb596;--pri2:#173a33;--on:#06231c;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-serif;font-size:16px;line-height:1.6}
+#app{max-width:560px;margin:0 auto;min-height:100vh;padding:env(safe-area-inset-top) 0 90px}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600}.bar b{flex:1}
+.bar button{border-radius:20px;padding:4px 12px;font:inherit;background:transparent;color:var(--bg);border:1px solid #ffffff55;cursor:pointer}
+.hero{background:var(--pri);color:var(--on);padding:22px 18px 30px;border-radius:0 0 28px 28px}.hero h1{font-size:26px;font-weight:800;line-height:1.3}.hero p{opacity:.9;font-size:14px}
+.pad{padding:16px}h2{font-size:18px;font-weight:800;margin:6px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 6px;text-align:center;cursor:pointer;font:inherit;color:var(--ink);font-weight:600;font-size:13.5px;line-height:1.4}.cat span{display:block;font-size:30px}
+.role{display:flex;gap:14px;align-items:center;width:100%;text-align:right;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-bottom:12px;cursor:pointer;font:inherit;color:var(--ink)}.role.w{border-color:var(--acc)}
+.role i{font-style:normal;font-size:40px}.role b{display:block;font-size:19px;font-weight:800}.role small{color:var(--mute);font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.mute{color:var(--mute);font-size:13px}
+.price{font-weight:800;font-size:20px;color:var(--pri)}
+.tag{display:inline-block;border-radius:20px;padding:1px 10px;font-size:12px;font-weight:600;background:var(--pri2);color:var(--pri)}.tag.w{background:#fff3cc;color:#6b4e00}.tag.g{background:var(--line);color:var(--mute)}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);border-color:var(--pri)}.ltr{direction:ltr;text-align:left}
+.err{color:var(--bad);font-size:12.5px;min-height:18px}
+.btn{border:0;border-radius:14px;padding:12px 16px;font:inherit;font-weight:800;background:var(--pri);color:var(--on);cursor:pointer;width:100%;margin-top:8px}.btn:disabled{opacity:.5}
+.btn.s{width:auto;margin:0;padding:8px 14px;font-size:14px}.btn.o{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1.5px solid var(--line);border-radius:20px;padding:5px 12px;font:inherit;font-size:14px;background:var(--card);color:var(--ink);cursor:pointer}.chip.on{background:var(--pri);color:var(--on);border-color:var(--pri)}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;color:var(--mute);cursor:pointer}nav button span{display:block;font-size:22px;line-height:1.2}nav button.on{color:var(--pri)}
+.sw{position:relative;width:54px;height:30px;border-radius:20px;background:var(--line);border:0;cursor:pointer;flex:none}.sw::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}.sw.on{background:var(--pri)}.sw.on::after{right:27px}
+.big{background:var(--pri);color:var(--on);border-radius:20px;padding:18px;margin-bottom:12px}.big .price{color:var(--on);font-size:34px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:24px;font-size:14px;font-weight:600;z-index:30;max-width:90%}
+.empty{text-align:center;color:var(--mute);padding:34px 10px}.empty span{font-size:42px;display:block}
+.pv{width:100%;max-height:140px;object-fit:cover;border-radius:12px;margin-top:8px}
+.top{display:flex;align-items:center;gap:8px;padding:14px 16px 0}.top button{border:0;background:none;font-size:22px;color:var(--ink);cursor:pointer}
+</style>
+</head>
+<body>
+<div id="app"><div class="empty"><span>⏳</span>جاري التحميل...</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const SB_URL="https://pwjswiiputbdsyrortd.supabase.co",SB_KEY="sb_publishable_Q4OpjLHMUEbEJ6KVAebD4w_nlHqKQkG";
+const sb=supabase.createClient(SB_URL,SB_KEY);
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+const CATS=[["تنظيف شقق","🧹"],["تنظيف بعد التشطيب","🏗️"],["تنظيف كنب وسجاد","🛋️"],["تنظيف مطابخ وحمامات","🚿"],["تنظيف خزانات","💧"],["مكافحة حشرات","🪲"],["سباكة","🔧"],["كهرباء","💡"],["تكييف","❄️"],["نجارة","🪚"],["نقاشة ودهانات","🎨"],["نقل أثاث","🚚"]];
+const CLEAN=CATS.slice(0,6).map(c=>c[0]);
+const AREAS=["مدينة نصر - القاهرة","المعادي - القاهرة","التجمع الخامس - القاهرة","الدقي - الجيزة","فيصل - الجيزة","6 أكتوبر - الجيزة","سموحة - الإسكندرية","المنصورة - الدقهلية"];
+const GOVS=["القاهرة","الجيزة","الإسكندرية","الدقهلية","الشرقية","القليوبية","الغربية","أسيوط"];
+const COMM=0.10;
+let S={scr:"land",role:"c",tab:"up",pend:"",me:null,reqs:[],cv:"home",wv:"orders",cat:null,file:null,toast:"",ld:0};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ar=n=>Number(n).toLocaleString("en-US");
+const AE=m=>{m=String(m||"");return /Invalid login/i.test(m)?"الإيميل أو كلمة السر مش صح":/not confirmed/i.test(m)?"فعّل الإيميل الأول من الرسالة اللي وصلتك":/already registered/i.test(m)?"الإيميل ده مسجل قبل كده":/rate limit/i.test(m)?"محاولات كتير، استنى شوية وجرّب تاني":/fetch|network/i.test(m)?"مشكلة في الاتصال بالإنترنت":m};
+function toast(t){S.toast=t;draw();setTimeout(()=>{if(S.toast===t){S.toast="";draw()}},2600)}
+function go(k,v){S[k]=v;draw();scrollTo(0,0)}
+const stTag=r=>({open:'<span class="tag w">في انتظار عروض</span>',offered:'<span class="tag w">فيه سعر مقترح</span>',accepted:'<span class="tag">جاري التنفيذ</span>',done:'<span class="tag g">تم الإنجاز</span>'}[r.status]);
+const bar=()=>S.me?`<div class="bar"><b>خدمتك – ${esc(S.me.name)}</b><button onclick="sb.auth.signOut()">خروج</button></div>`:"";
+
+async function load(u){if(S.ld)return;S.ld=1;try{
+const {data:p}=await sb.from("profiles").select("*").eq("id",u.id).maybeSingle();
+if(!p){await sb.auth.signOut();return}
+let wk=null;if(p.role=="worker"){wk=(await sb.from("worker_details").select("*").eq("id",u.id).maybeSingle()).data}
+S.me={id:u.id,email:u.email,name:p.name,role:p.role,wk};S.scr="main";S.cv="home";S.wv="orders";await refresh()}catch(e){toast(AE(e.message))}finally{S.ld=0}}
+async function fetchReqs(){const r=await sb.from("requests").select("*").order("created_at",{ascending:false});if(r.error)throw r.error;return r.data}
+async function refresh(){S.reqs=await fetchReqs();draw();scrollTo(0,0)}
+sb.auth.onAuthStateChange((ev,s)=>{if(ev=="SIGNED_OUT"){S.me=null;S.scr="land";draw()}else if(s&&!S.me)setTimeout(()=>load(s.user),0);else if(!s&&ev=="INITIAL_SESSION")draw()});
+setInterval(async()=>{if(S.scr!="main"||!S.me||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;try{const d=await fetchReqs();if(JSON.stringify(d)!=JSON.stringify(S.reqs)){S.reqs=d;draw()}}catch(e){}},8000);
+
+/* ---------- LANDING + AUTH ---------- */
+const land=()=>`<div class="hero"><h1>خدمتك 🏡<br>تنظيف بيوت وخدمات منزلية</h1><p>فنيين وعمال لحد باب بيتك، وإنت اللي تحدد السعر</p></div><div class="pad"><h2>إنت مين؟</h2>
+<button class="role" onclick="S.role='c';S.tab='up';go('scr','auth')"><i>🏠</i><div><b>عايز أطلب خدمة</b><small>تنظيف شقق، كنب وسجاد، سباكة، كهرباء وغيرهم</small></div></button>
+<button class="role w" onclick="S.role='w';S.tab='up';go('scr','auth')"><i>🧰</i><div><b>عايز أشتغل معاكم</b><small>سجّل بياناتك واستقبل طلبات في منطقتك</small></div></button>
+<div class="card" style="background:var(--pri2);border:0"><b>📲 ثبّت التطبيق على موبايلك</b><p class="mute">أندرويد: Chrome ← ⋮ ← «تثبيت التطبيق». آيفون: Safari ← مشاركة ← «إضافة إلى الشاشة الرئيسية».</p></div></div>`;
+function auth(){const up=S.tab=="up";return `<div class="top"><button onclick="go('scr','land')" aria-label="رجوع">→</button><h2 style="margin:0">${S.role=="c"?"حساب عميل":"حساب عامل"}</h2></div><div class="pad">
+<div class="chips"><button class="chip ${up?"on":""}" onclick="go('tab','up')">حساب جديد</button><button class="chip ${up?"":"on"}" onclick="go('tab','in')">تسجيل دخول</button></div>
+${up?`<label>الاسم</label><input id="nm" autocomplete="name">`:""}
+<label>الإيميل</label><input id="em" type="email" class="ltr" autocomplete="email" placeholder="name@example.com">
+<label>كلمة السر</label><input id="pw" type="password" class="ltr" autocomplete="${up?"new-password":"current-password"}" placeholder="6 حروف أو أرقام على الأقل">
+<div class="err" id="ae"></div><button class="btn" id="ab" onclick="doAuth()">${up?"إنشاء الحساب":"دخول"}</button></div>`}
+async function doAuth(){const up=S.tab=="up",em=$("#em").value.trim().toLowerCase(),pw=$("#pw").value,nm=up?$("#nm").value.trim():"",E=m=>{$("#ae").textContent=m};
+if(up&&nm.length<3)return E("اكتب اسمك (3 حروف على الأقل)");
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return E("اكتب إيميل صحيح");
+if(pw.length<6)return E("كلمة السر لازم تكون 6 حروف على الأقل");
+E("");$("#ab").disabled=true;
+try{if(up){const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{name:nm,role:S.role=="w"?"worker":"customer"},emailRedirectTo:location.origin+location.pathname}});
+if(error)throw error;if(data.user&&data.user.identities&&!data.user.identities.length)throw {message:"already registered"};
+if(!data.session){S.pend=em;go("scr","confirm")}}
+else{const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error}}
+catch(e){E(AE(e.message));const b=$("#ab");if(b)b.disabled=false}}
+const confirmV=()=>`<div class="pad" style="text-align:center;padding-top:60px"><div style="font-size:60px">📧</div><h2>شوف إيميلك</h2><p>بعتنا رسالة تفعيل على<br><b class="ltr" style="display:inline-block">${esc(S.pend)}</b></p><p class="mute" style="margin:10px 0">افتح الرابط اللي فيها وهترجع للتطبيق وإنت داخل. لو مش لاقيها شوف الـ Spam.</p><button class="btn" onclick="S.tab='in';go('scr','auth')">رجوع لتسجيل الدخول</button></div>`;
+
+/* ---------- CUSTOMER ---------- */
+const cHome=()=>`<div class="hero"><h1>أهلاً ${esc(S.me.name.split(" ")[0])} 👋</h1><p>اطلب خدمة وحدد السعر اللي يناسبك</p></div><div class="pad"><h2>محتاج إيه النهاردة؟</h2><div class="grid">${CATS.map((c,i)=>`<button class="cat" onclick="S.cat='${c[0]}';go('cv','form')"><span>${c[1]}</span>${c[0]}</button>`).join("")}</div></div>`;
+const cForm=()=>`<div class="top"><button onclick="go('cv','home')" aria-label="رجوع">→</button><h2 style="margin:0">طلب ${esc(S.cat)}</h2></div><div class="pad">
+${CLEAN.includes(S.cat)?`<label>حجم المكان</label><select id="sz"><option>شقة صغيرة (غرفة - غرفتين)</option><option>شقة متوسطة (3 غرف)</option><option>شقة كبيرة (4 غرف أو أكتر)</option><option>فيلا أو دوبلكس</option></select>`:""}
+<label>وصف المطلوب</label><textarea id="d" rows="3" placeholder="مثال: تنظيف شامل مع الشبابيك"></textarea><div class="err" id="e1"></div>
+<label>المنطقة</label><select id="a">${AREAS.map(a=>`<option>${a}</option>`).join("")}</select>
+<label>السعر اللي تقترحه (جنيه)</label><input id="p" type="number" inputmode="numeric" min="50" placeholder="مثال: 600"><div class="err" id="e2"></div>
+<button class="btn" id="sr" onclick="sendReq()">إرسال الطلب</button></div>`;
+async function sendReq(){let d=$("#d").value.trim();const p=Math.round(+$("#p").value);let ok=1;
+$("#e1").textContent=d.length<5?(ok=0,"اكتب وصف مختصر (5 حروف على الأقل)"):"";
+$("#e2").textContent=!(p>=50)?(ok=0,"السعر لازم يكون 50 جنيه أو أكتر"):"";
+if(!ok)return;if($("#sz"))d=$("#sz").value+" – "+d;$("#sr").disabled=true;
+const r=await sb.from("requests").insert({customer_id:S.me.id,customer_name:S.me.name,service:S.cat,area:$("#a").value,description:d,price:p});
+if(r.error){$("#sr").disabled=false;return toast(AE(r.error.message))}
+S.cv="orders";S.reqs=await fetchReqs();draw();toast("تم إرسال طلبك ✅ هيوصل للعمال القريبين")}
+const cOrders=()=>`<div class="pad"><h2>طلباتي</h2>${S.reqs.length?S.reqs.map(r=>`<div class="card"><div class="row"><b>${esc(r.service)}</b>${stTag(r)}</div><p class="mute">${esc(r.area)}</p><p>${esc(r.description)}</p><div class="row"><span class="mute">السعر</span><span class="price">${ar(r.price)} ج</span></div>
+${r.status=="offered"?`<div class="card" style="background:var(--pri2);border:0;margin:10px 0 0"><div class="row"><span>العامل اقترح</span><span class="price">${ar(r.offer)} ج</span></div><div class="row" style="margin-top:8px"><button class="btn s" onclick="act('customer_answer',{rid:${r.id},accept:true},'تم قبول العرض')">قبول العرض</button><button class="btn s o" onclick="act('customer_answer',{rid:${r.id},accept:false},'تم رفض العرض')">رفض</button></div></div>`:""}
+${r.status=="accepted"?`<p class="mute" style="margin-top:6px">العامل قبل الطلب – السعر المتفق عليه ${ar(r.price)} ج</p>`:""}</div>`).join(""):`<div class="empty"><span>📋</span>مفيش طلبات لسه. اختار خدمة من الرئيسية.</div>`}</div>`;
+async function act(fn,args,msg){const r=await sb.rpc(fn,args);if(r.error)return toast(AE(r.error.message));S.reqs=await fetchReqs();draw();toast(msg)}
+
+/* ---------- WORKER ---------- */
+const wReg=()=>`<div class="hero"><h1>كمّل بياناتك 💼</h1><p>بياناتك محمية ومحدش غيرك بيشوفها</p></div><div class="pad">
+<label>رقم الموبايل</label><input id="ph" class="ltr" inputmode="numeric" maxlength="11" placeholder="01012345678"><div class="err" id="g2"></div>
+<label>الرقم القومي (14 رقم)</label><input id="nid" class="ltr" inputmode="numeric" maxlength="14" placeholder="29901011234567"><div class="err" id="g3"></div>
+<label>المحافظة</label><select id="gv">${GOVS.map(a=>`<option>${a}</option>`).join("")}</select>
+<label>الأحياء اللي بتشتغل فيها</label><input id="ds" placeholder="مثال: مدينة نصر، مصر الجديدة"><div class="err" id="g4"></div>
+<label>الخدمات اللي بتجيدها</label><div class="chips" id="sv">${CATS.map(c=>`<button type="button" class="chip" onclick="this.classList.toggle('on')">${c[0]}</button>`).join("")}</div><div class="err" id="g5"></div>
+<label>صورة البطاقة الشخصية</label><input id="im" type="file" accept="image/*" onchange="prev(this)"><div id="pv"></div><div class="err" id="g6"></div>
+<button class="btn" id="rb" onclick="regW()">إرسال الطلب والدخول للوحة العمال</button></div>`;
+function prev(i){const f=i.files[0];if(!f)return;S.file=f;$("#pv").innerHTML=`<img class="pv" src="${URL.createObjectURL(f)}" alt="">`}
+async function regW(){let ok=1;const E=(i,m,c)=>{$("#"+i).textContent=c?"":(ok=0,m)};
+const ph=$("#ph").value.trim(),nid=$("#nid").value.trim(),ds=$("#ds").value.trim(),sv=[...document.querySelectorAll("#sv .on")].map(x=>x.textContent);
+E("g2","رقم موبايل مصري صحيح (11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015)",/^01[0125]\d{8}$/.test(ph));
+E("g3","الرقم القومي لازم يكون 14 رقم",/^[23]\d{13}$/.test(nid));
+E("g4","اكتب حي واحد على الأقل",ds.length>1);E("g5","اختار خدمة واحدة على الأقل",sv.length>0);E("g6","ارفع صورة البطاقة (أقل من 5 ميجا)",!!S.file&&S.file.size<5e6);
+if(!ok)return;$("#rb").disabled=true;
+const path=S.me.id+"/id-"+Date.now()+".jpg",up=await sb.storage.from("ids").upload(path,S.file,{contentType:S.file.type});
+if(up.error){$("#rb").disabled=false;return toast("فشل رفع الصورة: "+AE(up.error.message))}
+const row={id:S.me.id,phone:ph,national_id:nid,governorate:$("#gv").value,districts:ds,services:sv,id_photo:path},r=await sb.from("worker_details").insert(row).select().single();
+if(r.error){$("#rb").disabled=false;return toast(AE(r.error.message))}
+S.me.wk=r.data;S.wv="orders";draw();scrollTo(0,0);toast("تم استلام بياناتك ✅")}
+const wOrders=()=>{const L=S.reqs.filter(r=>r.status!="done"),on=S.me.wk.online;return `<div class="pad"><div class="card row"><div><b>${esc(S.me.name)}</b><div class="mute">${on?"متاح لاستقبال الطلبات":"غير متاح الآن"}</div></div><button class="sw ${on?"on":""}" onclick="togOn()" aria-label="تغيير الحالة"></button></div>
+<h2>طلبات قريبة منك</h2>${!on?`<div class="empty"><span>😴</span>فعّل "متاح" علشان تشوف الطلبات.</div>`:L.length?L.map(r=>`<div class="card"><div class="row"><b>${esc(r.service)}</b>${stTag(r)}</div><p class="mute">${esc(r.customer_name)} – ${esc(r.area)}</p><p>${esc(r.description)}</p><div class="row"><span class="mute">سعر العميل</span><span class="price">${ar(r.price)} ج</span></div>
+${r.status=="open"?`<button class="btn" onclick="act('worker_accept',{rid:${r.id}},'تم قبول الطلب')">قبول سعر العميل</button><div class="row" style="margin-top:8px"><input id="o${r.id}" type="number" inputmode="numeric" placeholder="اقتراح سعر مختلف"><button class="btn s o" style="white-space:nowrap" onclick="wOff(${r.id})">إرسال</button></div>`:""}
+${r.status=="offered"?`<p class="mute" style="margin-top:8px">اقتراحك ${ar(r.offer)} ج – في انتظار رد العميل</p>`:""}
+${r.status=="accepted"?`<button class="btn" onclick="act('worker_done',{rid:${r.id}},'تم الإنجاز – اتضافت الفلوس للمحفظة')">تم الإنجاز</button>`:""}</div>`).join(""):`<div class="empty"><span>🔍</span>مفيش طلبات دلوقتي.</div>`}</div>`};
+async function togOn(){const v=!S.me.wk.online,r=await sb.from("worker_details").update({online:v}).eq("id",S.me.id);if(r.error)return toast(AE(r.error.message));S.me.wk.online=v;draw()}
+function wOff(id){const v=Math.round(+$("#o"+id).value);if(!(v>=50))return toast("اكتب سعر 50 جنيه أو أكتر");act("worker_offer",{rid:id,p:v},"تم إرسال اقتراحك للعميل")}
+function wWallet(){const d=S.reqs.filter(r=>r.status=="done"&&r.worker_id==S.me.id),g=d.reduce((a,r)=>a+r.price,0),c=Math.round(g*COMM);return `<div class="pad"><h2>المحفظة والأرباح</h2><div class="big"><div>صافي أرباحك</div><div class="price">${ar(g-c)} ج</div></div>
+<div class="card row"><span>إجمالي الطلبات</span><b>${ar(g)} ج</b></div><div class="card row"><span>عمولة التطبيق (10%)</span><b>${ar(c)} ج</b></div><div class="card row"><span>طلبات منجزة</span><b>${d.length}</b></div>
+<button class="btn o" onclick="toast('السحب الفعلي بيتفعل بعد ربط بوابة الدفع')">سحب الرصيد</button></div>`}
+
+function draw(){let h=bar(),nav="";
+if(!S.me){h+=S.scr=="auth"?auth():S.scr=="confirm"?confirmV():land()}
+else if(S.me.role=="customer"){h+=S.cv=="form"?cForm():S.cv=="orders"?cOrders():cHome();
+if(S.cv!="form")nav=`<nav><button class="${S.cv=="home"?"on":""}" onclick="go('cv','home')"><span>🏠</span>الرئيسية</button><button class="${S.cv=="orders"?"on":""}" onclick="go('cv','orders')"><span>📋</span>طلباتي</button></nav>`}
+else if(!S.me.wk)h+=wReg();
+else{h+=S.wv=="wallet"?wWallet():wOrders();nav=`<nav><button class="${S.wv=="orders"?"on":""}" onclick="go('wv','orders')"><span>🛠️</span>الطلبات</button><button class="${S.wv=="wallet"?"on":""}" onclick="go('wv','wallet')"><span>💰</span>المحفظة</button></nav>`}
+$("#app").innerHTML=h+nav+(S.toast?`<div class="toast">${esc(S.toast)}</div>`:"")}
+draw();
+</script>
+</body>
+</html>
